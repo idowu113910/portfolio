@@ -1,0 +1,732 @@
+@import url("https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lobster&display=swap");
+@import "tailwindcss";
+
+@keyframes zoomInOut {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(2.2); /* Increase this value for more zoom */
+  }
+}
+
+.zoom {
+  animation: zoomInOut 2s ease-in-out infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  height: 100%;
+  /* overflow-x: hidden; */
+}
+
+#root {
+  max-width: 430px;
+  margin: 0 auto;
+  font-family: "Changa One", sans-serif;
+}
+
+.special-heading {
+  font-family: "Lobster", sans-serif;
+}
+
+/* ============================================
+   SCROLL ANIMATIONS - External CSS
+   Add this to your main CSS file
+   ============================================ */
+
+/* Base animation styles */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-animate.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delay for multiple items */
+.scroll-animate.delay-1 {
+  transition-delay: 0.1s;
+}
+
+.scroll-animate.delay-2 {
+  transition-delay: 0.2s;
+}
+
+.scroll-animate.delay-3 {
+  transition-delay: 0.3s;
+}
+
+.scroll-animate.delay-4 {
+  transition-delay: 0.4s;
+}
+
+.scroll-animate.delay-5 {
+  transition-delay: 0.5s;
+}
+
+/* Faster animation variant */
+.scroll-animate-fast {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.scroll-animate-fast.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slide from left variant */
+.scroll-animate-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-animate-left.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Slide from right variant */
+.scroll-animate-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-animate-right.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Scale up variant */
+.scroll-animate-scale {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-animate-scale.in-view {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* For elements that should stay hidden until triggered */
+.scroll-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.scroll-hidden.in-view {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* === ==== */
+
+@keyframes breathe {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.05); /* slightly larger */
+    filter: brightness(1.05); /* a tiny glow */
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* Apply to the image */
+.breathe {
+  animation: breathe 4s ease-in-out infinite; /* 4s = slow, infinite loop */
+  transition: transform 0.3s ease;
+}
+
+body.menu-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05); /* gentle zoom */
+  }
+}
+
+.animate-breathe {
+  animation: breathe 3s ease-in-out infinite;
+  transform-origin: bottom center; /* grows downward, not upward */
+}
+
+/* Keyframes for glowing animation */
+
+/* Wrapper for positioning */
+.nav-wrapper {
+  position: relative;
+  z-index: 1000;
+}
+
+/* Hamburger / close icon */
+.menu-icon {
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1100; /* stays above menu */
+}
+
+/* Full-screen menu overlay */
+
+@keyframes dropdownDrop {
+  0% {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.dropdown-slide {
+  animation: dropdownDrop 0.6s ease-out forwards;
+}
+
+/* Li float animation (appears one by one) */
+@keyframes liDrop {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.float-down {
+  display: block; /* ensure each li floats independently */
+  animation: liDrop 0.5s ease-out forwards;
+}
+
+/* ============================================
+   SMOOTH SLIDE ANIMATIONS FOR NAME/ROLE TEXT
+   Updated for smooth and slow transitions
+   ============================================ */
+
+/* timing variables */
+:root {
+  --slide-duration: 900ms; /* Increased from 600ms for slower, smoother animation */
+  --hold-duration: 2200ms;
+  --easing: cubic-bezier(0.25, 0.1, 0.25, 1); /* Smoother easing curve */
+}
+
+/* Slide down (enter) - from above, slides down smoothly into view */
+@keyframes slideDownIn {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+/* Slide down (exit) - slides down and out of view */
+@keyframes slideDownOut {
+  0% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+/* Slide up (enter) - from below, slides up smoothly into view */
+@keyframes slideUpIn {
+  0% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+/* Slide up (exit) - slides up and out of view */
+@keyframes slideUpOut {
+  0% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+}
+
+/* Classes used in the component */
+.animate-slide-down-in {
+  animation: slideDownIn var(--slide-duration) var(--easing) forwards;
+}
+
+.animate-slide-down-out {
+  animation: slideDownOut var(--slide-duration) var(--easing) forwards;
+}
+
+.animate-slide-up-in {
+  animation: slideUpIn var(--slide-duration) var(--easing) forwards;
+}
+
+.animate-slide-up-out {
+  animation: slideUpOut var(--slide-duration) var(--easing) forwards;
+}
+
+/* Optional: smooth fading for accessibility when hidden */
+[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+/* Shatter effect styles */
+.shatter-wrap {
+  display: inline-block; /* keeps natural inline behavior */
+  position: relative;
+  overflow: visible;
+}
+
+/* the hidden real <img> - kept for layout / accessibility */
+.shatter-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  visibility: hidden; /* hide the real img while pieces show */
+}
+
+/* container that holds tiles exactly over the image */
+.shatter-grid {
+  position: absolute;
+  inset: 0; /* fill parent */
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* each tile */
+.shatter-tile {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-size: var(--bg-size-x) var(--bg-size-y);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* animation:
+   tiles move outward (35% of animation), then ease back to original position (100%).
+   The dx/dy/rot and delay are per-tile CSS variables provided inline by JS.
+*/
+@keyframes shatter {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  20% {
+    /* reach max scatter sooner */
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot))
+      scale(var(--scale, 1));
+    opacity: var(--mid-opacity, 0.8);
+  }
+  100% {
+    /* take rest of time to slowly come back */
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* class to trigger the animation */
+.shatter-animate .shatter-tile {
+  animation-name: shatter;
+  animation-duration: var(--anim-duration, 1400ms);
+  animation-timing-function: cubic-bezier(0.22, 0.9, 0.32, 1);
+  animation-fill-mode: both;
+  animation-iteration-count: 1;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* base rounded for the crazy card container */
+.crazy-card {
+  border-radius: 21.24px;
+  position: relative;
+  overflow: visible; /* allow neon glow outside */
+  transform-style: preserve-3d;
+  transition: transform 400ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  /* blend a subtle animating shadow so the card feels alive */
+  animation: float 6s ease-in-out infinite, hueShift 10s linear infinite;
+}
+
+/* inner wrapper to hold rotating neon border via pseudo-element */
+.crazy-card .card-inner {
+  position: relative;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 14, 14, 0.85),
+    rgba(6, 6, 6, 0.9)
+  );
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  transform-style: preserve-3d;
+  transition: box-shadow 300ms ease, transform 300ms ease;
+}
+
+/* neon rotating border implemented with :before */
+.crazy-card::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: 24px;
+  background: conic-gradient(from 0deg, #7c5cff, #00e0ff, #ff6a95, #7c5cff);
+  filter: blur(10px) saturate(1.2);
+  opacity: 0.9;
+  animation: rotateBorder 6s linear infinite;
+  mask: linear-gradient(#000 0 0); /* keep as glow halo */
+}
+
+/* animated "shine" streak moving across the card (subtle) */
+.crazy-card .card-inner::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  transform: rotate(16deg);
+  animation: shineMove 5s linear infinite;
+  mix-blend-mode: overlay;
+}
+
+/* floating bob */
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* border rotation */
+@keyframes rotateBorder {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.02);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+/* slow hue shift of everything (colorful vibe) */
+@keyframes hueShift {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(40deg);
+  }
+  100% {
+    filter: hue-rotate(0deg);
+  }
+}
+
+/* shine streak */
+@keyframes shineMove {
+  0% {
+    transform: translateX(-30%) rotate(16deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateX(10%) rotate(16deg);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateX(120%) rotate(16deg);
+    opacity: 0;
+  }
+}
+
+/* spinning tech image (small, playful) */
+.crazy-tech {
+  animation: spinSlow 4.5s linear infinite;
+  transform-origin: center;
+}
+@keyframes spinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Live button pulsing gradient */
+.crazy-live-btn {
+  background: linear-gradient(90deg, #fff 0%, #ffd37a 40%, #fff 100%);
+  background-size: 200% 200%;
+  animation: btnPulse 2.8s ease-in-out infinite;
+  color: #000;
+}
+@keyframes btnPulse {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* tiny bounce for git icon so it feels alive */
+.crazy-git {
+  animation: gitBounce 1.8s ease-in-out infinite;
+}
+@keyframes gitBounce {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-3px);
+  }
+  60% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* hover intensify: on hover, freeze float and add stronger shadow + glow */
+.crazy-card:hover {
+  animation-play-state: paused; /* pause bobbing for direct control while interacting */
+  transform: perspective(900px) rotateX(6deg) rotateY(-6deg) scale(1.06);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* accessible reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .crazy-card,
+  .crazy-card .card-inner,
+  .crazy-tech,
+  .crazy-live-btn,
+  .crazy-git {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ======================= */
+
+/* heroSlide.css */
+
+/* global wrapper - initial state moves everything down and hides it */
+.hero-slide-wrap.not-visible .will-animate,
+.hero-slide-wrap.not-visible .will-animate * {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 700ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    transform 700ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+/* when becomes visible, animate to final position */
+.hero-slide-wrap.is-visible .will-animate,
+.hero-slide-wrap.is-visible .will-animate * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* we add a tiny stagger for child elements so it feels lively but still "same time" */
+/* select common child nodes and stagger them slightly */
+.hero-slide-wrap.is-visible .will-animate > :nth-child(1) {
+  transition-delay: 0ms;
+}
+.hero-slide-wrap.is-visible .will-animate > :nth-child(2) {
+  transition-delay: 60ms;
+}
+.hero-slide-wrap.is-visible .will-animate > :nth-child(3) {
+  transition-delay: 120ms;
+}
+.hero-slide-wrap.is-visible .will-animate > :nth-child(4) {
+  transition-delay: 160ms;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-wrap.not-visible .will-animate,
+  .hero-slide-wrap.not-visible .will-animate * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-slide-down-in,
+  .animate-slide-down-out,
+  .animate-slide-up-in,
+  .animate-slide-up-out {
+    animation: none;
+  }
+}
+
+/* ======================= */
+
+.hero-slide-wrap.not-visible {
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+.hero-slide-wrap.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+}
+
+/* Optional: add a bit of stagger if you like */
+.hero-slide-wrap.is-visible h4 {
+  transition-delay: 0.1s;
+}
+.hero-slide-wrap.is-visible h1 {
+  transition-delay: 0.2s;
+}
+.hero-slide-wrap.is-visible .relative {
+  transition-delay: 0.3s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============ */
+
+@keyframes zoomShake {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.4);
+  }
+  40% {
+    transform: scale(1.2) rotate(4deg);
+  }
+  45% {
+    transform: scale(1.2) rotate(-4deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(2deg);
+  }
+  55% {
+    transform: scale(1.2) rotate(-2deg);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.zoom-shake {
+  width: 125px;
+  height: 117px;
+  animation: zoomShake 2s ease-in-out infinite;
+}
+
+@keyframes zoomShake {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.2);
+  }
+  40% {
+    transform: scale(1.2) rotate(4deg);
+  }
+  45% {
+    transform: scale(1.2) rotate(-4deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(2deg);
+  }
+  55% {
+    transform: scale(1.2) rotate(-2deg);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.zoom-shark {
+  width: 50px;
+  height: 50px;
+  animation: zoomShake 2s ease-in-out infinite;
+}
