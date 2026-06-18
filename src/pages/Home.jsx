@@ -1,7 +1,3 @@
-// ============================================
-// PART 1: Home.jsx with Scroll Animations
-// ============================================
-
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import ham from "../assets/hamburger.png";
@@ -9,9 +5,9 @@ import closeIcon from "../assets/x-mark.png";
 import emo from "../assets/emoji icon.png";
 import Typewriter from "typewriter-effect";
 import ShatterImage from "./ShatterImage";
-import wa from "../assets/WA img.png";
-import link from "../assets/linkedin img.png";
-import git from "../assets/Git img.png";
+import wa from "../assets/whatsapp.svg";
+import link from "../assets/linkedin in.svg";
+import git from "../assets/git git hub.svg";
 import SelectedProjects from "../components/SelectedProjects";
 import ScrollReveal from "scrollreveal";
 import slash from "../assets/slash.png";
@@ -98,7 +94,7 @@ const Home = () => {
     if (!el) return;
 
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
     if (prefersReducedMotion) {
       setVisible(true);
@@ -118,7 +114,7 @@ const Home = () => {
         root: null,
         threshold: 0,
         rootMargin: "0px 0px -10% 0px",
-      }
+      },
     );
 
     observer.observe(el);
@@ -208,22 +204,23 @@ const Home = () => {
 
   return (
     <>
-      <div className="">
+      <div className="lg:h-[5650px]">
+        {/* NAVBAR - Mobile */}
         {/* NAVBAR - Mobile */}
         <div className="block md:hidden mt-8">
           <nav className="flex justify-center">
             <div
-              className={`fixed top-4 left-1/2 transform -translate-x-1/2 z-50 animate-breathe transition-all duration-300 mt-3`}
+              className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 animate-breathe transition-all duration-300 mt-3 w-[calc(100vw-32px)] max-w-[340px]`}
               style={{
                 WebkitBackdropFilter: isBlurred ? "blur(8px)" : "none",
               }}
             >
               <div
-                className={`flex justify-between items-center block md:hidden border shadow-black/40 rounded-[32px] w-[340px] h-[68px] p-[12px] mx-auto relative transition-colors duration-300 ${
+                className={`flex justify-between items-center border shadow-black/40 rounded-[32px] h-[68px] p-[12px] w-full transition-colors duration-300 ${
                   isBlurred ? "backdrop-blur-md bg-black/30" : "bg-transparent"
                 }`}
               >
-                <div className="relative animate-slide-in-left block md:hidden">
+                <div className="relative animate-slide-in-left">
                   <button
                     type="button"
                     onClick={(e) => {
@@ -246,17 +243,18 @@ const Home = () => {
                     <img
                       src={open ? closeIcon : ham}
                       alt={open ? "Close" : "Menu"}
-                      className="w-6 h-6 select-none pointer-events-none block md:hidden"
+                      className="w-6 h-6 select-none pointer-events-none"
                       draggable={false}
                     />
                   </button>
+
                   {open && (
                     <div
                       role="menu"
                       aria-label="Top navigation"
-                      className="fixed top-24 left-4 text-white shadow-lg w-48 z-50 dropdown-slide"
+                      className="fixed top-24 left-4 right-4 text-white shadow-lg z-50 dropdown-slide"
                     >
-                      <ul className="flex flex-col space-y-14 py-6 mt-16 px-4 pr-4 text-[16px] font-extralight">
+                      <ul className="flex flex-col space-y-10 py-6 mt-10 px-4 text-[16px] font-extralight">
                         <li
                           onClick={() => scrollToProjects("projects")}
                           className="cursor-pointer hover:text-[#6741ED] transition float-down"
@@ -289,68 +287,19 @@ const Home = () => {
                     </div>
                   )}
                 </div>
+
                 <a
-                  href="https://wa.me/"
-                  target="blank"
+                  href="mailto:Idowu.daniel@outlook.com"
+                  target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <p className="bg-[#6741ED] block md:hidden rounded-[16px] pt-3 w-[120px] h-[44px] text-center text-white text-[14px] font-medium glow-button animate-slide-in-right">
+                  <p className="bg-[#6741ED] rounded-[16px] pt-3 w-[110px] xs:w-[120px] h-[44px] text-center text-white text-[13px] xs:text-[14px] font-medium glow-button animate-slide-in-right whitespace-nowrap">
                     Let's work 💻
                   </p>
                 </a>
               </div>
             </div>
           </nav>
-        </div>
-
-        {/* NAVBAR - Desktop */}
-        <div className="hidden md:flex justify-center">
-          <motion.div
-            className="transition-all duration-300"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <nav className="flex items-center mt-22 border border-white/30 shadow-lg rounded-[50px] w-[581px] h-[80px] py-[12px] px-[24px] transition-colors duration-300">
-              <div className="w-6" aria-hidden />
-              <motion.ul
-                className="flex gap-[24px] w-[533px] mx-auto text-white text-[16px] font-thin"
-                variants={containerVariants}
-              >
-                {[
-                  { text: "Projects", href: "#.projects" },
-                  { text: "Resume", href: "resume.pdf" },
-                  { text: "About", href: "#.about" },
-                  { text: "Contact", href: "#.contact" },
-                ].map((item, index) => (
-                  <motion.li key={index} variants={itemVariants}>
-                    <a
-                      href={item.href}
-                      onClick={item.onClick}
-                      className="flex gap-5 text-white transition-colors"
-                    >
-                      <span className="relative transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-[1px] after:h-[2px] after:w-0 after:bg-white after:transition-all after:duration-300 hover:after:w-full">
-                        {item.text}
-                      </span>
-                      <span className="mt-2 text-[#FFFFFF]">
-                        <img src={slash} alt="/" />
-                      </span>
-                    </a>
-                  </motion.li>
-                ))}
-              </motion.ul>
-              <motion.div className="flex items-center" variants={itemVariants}>
-                <a
-                  href="https://wa.me/2349121801655"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#6741ED] rounded-[16px] pt-3 w-[120px] h-[44px] text-center text-white text-[14px] font-thin glow-button transition-all duration-300 hover:shadow-[0_6px_0_0_#D2C8F3,2px_0_0_0_#D2C8F3,-2px_0_0_0_#D2C8F3,0_-1px_0_0_#D2C8F3] hover:scale-105"
-                >
-                  Let's work 💻
-                </a>
-              </motion.div>
-            </nav>
-          </motion.div>
         </div>
 
         {/* HERO SECTION with scroll animation */}
@@ -373,32 +322,51 @@ const Home = () => {
             duration={2500}
             autoplay={true}
           />
-          <h4 className="font-bold text-[40px] md:text-[72px] leading-[113%] text-[#C1C1C147] mt-9">
+          <h4 className="font-bold text-[28px] sm:text-[34px] md:text-[72px] leading-[1.2] text-[#C1C1C147] mt-6 sm:mt-7 md:mt-9">
             Hello there,
           </h4>
-          <div className="md:pl-48 pl-34 flex justify-center">
-            <h1 className="flex items-center text-[32px] md:text-[72px] leading-[1.05] font-semibold text-white">
-              <span className="mr-3 ml-6 text-[32px] md:text-[72px] leading-[1.05]">
-                I&apos;m
-              </span>
-              <span className="relative min-w-[375px] md:min-w-[700px] h-[40px] md:h-[80px] overflow-hidden mt-1">
+          <div className="flex justify-center px-4 md:px-10 lg:pl-48 overflow-x-hidden">
+            <h1 className="flex items-center flex-wrap md:flex-nowrap text-[26px] sm:text-[34px] md:text-[72px] leading-[1.1] font-semibold text-white">
+              {/* I'M */}
+              <span className="mr-2 md:mr-3 whitespace-nowrap">I&apos;m</span>
+
+              {/* ANIMATED TEXT WRAPPER */}
+              <span
+                className="relative inline-block overflow-hidden"
+                style={{ fontSize: "clamp(26px, 4vw, 72px)", lineHeight: 1.1 }}
+              >
+                {/* INVISIBLE SIZER — holds the wrapper open to the longest text */}
                 <span
-                  className={`absolute left-0 top-0 w-full whitespace-nowrap text-[32px] md:text-[72px] leading-[1.05] md:pl-4 ${
+                  aria-hidden="true"
+                  style={{
+                    visibility: "hidden",
+                    whiteSpace: "nowrap",
+                    display: "block",
+                  }}
+                >
+                  a&nbsp;Full-Stack&nbsp;Dev
+                </span>
+
+                {/* NAME */}
+                <span
+                  className={`absolute inset-0 flex items-center transition-transform duration-500 ${
                     showName
-                      ? "animate-slide-down-in"
-                      : "animate-slide-down-out"
+                      ? "translate-y-0 opacity-100"
+                      : "-translate-y-full opacity-0"
                   }`}
-                  aria-hidden={!showName}
-                  style={{ display: "block" }}
+                  style={{ whiteSpace: "nowrap" }}
                 >
                   Idowu&nbsp;Daniel
                 </span>
+
+                {/* ROLE */}
                 <span
-                  className={`absolute left-0 top-0 w-full whitespace-nowrap text-[32px] md:text-[72px] leading-[1.05] ${
-                    showName ? "animate-slide-up-out" : "animate-slide-up-in"
+                  className={`absolute inset-0 flex items-center transition-transform duration-500 ${
+                    showName
+                      ? "translate-y-full opacity-0"
+                      : "translate-y-0 opacity-100"
                   }`}
-                  aria-hidden={showName}
-                  style={{ display: "block" }}
+                  style={{ whiteSpace: "nowrap" }}
                 >
                   a&nbsp;Full-Stack&nbsp;Dev
                 </span>
@@ -406,22 +374,22 @@ const Home = () => {
             </h1>
           </div>
 
-          <div className="relative w-[365px] md:w-[636px]">
+          <div className="relative w-full max-w-[365px] md:max-w-[636px] px-4 md:px-0">
             <span
               aria-hidden="true"
-              className="invisible block text-center font-thin text-[#C1C1C1] text-[14px] md:text-[18px] md:w-[636px] mt-2 whitespace-normal"
+              className="invisible block text-center font-thin text-[#C1C1C1] text-[14px] md:text-[18px] mt-2 whitespace-normal break-words"
             >
               I'm a full-stack developer who builds functional and efficient web
               applications using React, TailwindCSS, and JavaScript, focusing on
               clean code and practical solutions.
             </span>
-            <div className="absolute inset-0 flex items-start justify-center pointer-events-none">
-              <div className="text-center font-thin text-[#C1C1C1] text-[14px] mt-2">
+            <div className="absolute inset-0 flex items-start justify-center pointer-events-none px-4 md:px-0">
+              <div className="text-center font-thin text-[#C1C1C1] text-[14px] md:text-[18px] mt-2 w-full break-words">
                 <Typewriter
                   onInit={(typewriter) => {
                     typewriter
                       .typeString(
-                        "I'm a full-stack developer who builds functional and efficient web applications using React, TailwindCSS, and JavaScript, focusing on clean code and practical solutions."
+                        "I'm a full-stack developer who builds functional and efficient web applications using React, TailwindCSS, and JavaScript, focusing on clean code and practical solutions.",
                       )
                       .start();
                   }}
@@ -457,29 +425,49 @@ const Home = () => {
           className="relative social md:mx-auto md:mt-6"
         >
           <div
-            className={`absolute left-1/2 transform -translate-x-1/2 top-40 md:top-[-15px] flex gap-8 ${
-              open ? "opacity-0 pointer-events-none" : "opacity-100"
-            }`}
+            className={`absolute left-1/2 transform -translate-x-1/2 top-40 md:top-[-15px] flex gap-8 cursor-pointer 
+      ${
+        open
+          ? "opacity-0 pointer-events-none"
+          : "opacity-100 pointer-events-auto"
+      } z-20`}
           >
-            <a href="https://wa.me/2349121801655">
+            <a
+              href="https://wa.me/2349121801655"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 src={wa}
                 alt="WhatsApp"
                 className="w-[19.75px] md:w-[24px] h-[19.84px] md:h-[24px]"
               />
             </a>
-            <a href="http://linkedin.com/in/idowu-daniel-144a17363">
+
+            <a
+              href="http://linkedin.com/in/idowu-daniel-144a17363"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 src={link}
-                alt="GitHub"
+                alt="LinkedIn"
                 className="w-[19.75px] md:w-[24px] h-[19.84px] md:h-[24px]"
               />
             </a>
-            <a href="https://github.com/idowu113910">
-              <img src={git} alt="" className="md:w-[24px] md:h-[24px]" />
+
+            <a
+              href="https://github.com/idowu113910"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src={git} alt="GitHub" className="md:w-[24px] md:h-[24px]" />
+              t
             </a>
           </div>
-          <div className="h-[14rem]" />
+
+          {/* spacer — keep it, but prevent it blocking clicks */}
+          <div className="h-[14rem] pointer-events-none" />
         </motion.div>
 
         {/* BACKDROP and SELECTED PROJECTS with scroll animation */}

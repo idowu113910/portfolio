@@ -12,8 +12,10 @@ import {
 } from "framer-motion";
 import head1 from "../assets/project head img 1.png";
 import pro from "../assets/project img.png";
-import git from "../assets/GitHub.png";
-import head2 from "../assets/projects img 2.png";
+import git from "../assets/git git hub.svg";
+import head2 from "../assets/Admin Booking.png";
+import tidoy from "../assets/Tidoy img.jpeg";
+import task from "../assets/task manager.png";
 import head3 from "../assets/projects img 3.png";
 import head4 from "../assets/projects img 4.png";
 import head5 from "../assets/projects img 5.png";
@@ -21,31 +23,32 @@ import head6 from "../assets/project img 6.png";
 import broken from "../assets/broken img.png";
 import stack from "../assets/Tech Stack.png";
 import laptop from "../assets/laptop.png";
-import arr from "../assets/arr.png";
-import wa from "../assets/WA img.png";
-import link from "../assets/linkedin img.png";
+import arr from "../assets/mdi_arrow-top-right.svg";
+import wa from "../assets/whatsapp.svg";
+import link from "../assets/linkedin in.svg";
 import gsap from "gsap";
-import react from "../assets/react.svg";
-import query from "../assets/react query.png";
-import node from "../assets/node.png";
-import typescript from "../assets/TypeScript.png";
-import saas from "../assets/saas.png";
-import framer from "../assets/framer-motion.png";
-import express from "../assets/express.png";
-import javaScript from "../assets/js.png";
-import redux from "../assets/redux.png";
-import mongo from "../assets/mongoDB.png";
-import git2 from "../assets/Git logo.png";
-import styled from "../assets/styled components.png";
-import tailwind from "../assets/tailwindCSS.png";
-import next from "../assets/Next.png";
-import supabase from "../assets/supabase.png";
+import react from "../assets/svg react.svg";
+import query from "../assets/svg query.svg"; 
+import node from "../assets/svg node svg.svg";
+import typescript from "../assets/svg TS.svg";
+import saas from "../assets/svg sass.svg";
+import framer from "../assets/svg motion.svg";
+import express from "../assets/svg express.svg";
+import javaScript from "../assets/svg javascript.svg";
+import redux from "../assets/svg redux.svg";
+import mongo from "../assets/svg mongo svg.svg";
+import git2 from "../assets/svg git svg.svg";
+import styled from "../assets/svg styled components.svg";
+import tailwind from "../assets/svg tailwind.svg";
+import next from "../assets/svg next.svg";
+import supabase from "../assets/svg supabase.svg";
 import laptop2 from "../assets/laptop3.png";
 import tail from "../assets/tailwindCSS.png";
 import glogo from "../assets/gsap logo.png";
 import ShatteredImage from "../pages/ShatterImage";
 import KineticText from "./KineticText";
 import BreakingText from "./BreakingText";
+import linkShare from "../assets/devlinks 1.png";
 
 const SelectedProjects = () => {
   // ===== SCROLL ANIMATION VARIANTS =====
@@ -263,7 +266,7 @@ const SelectedProjects = () => {
 
   return (
     <>
-      <div className="relative md:block hidden">
+      <div className="relative md:block hidden ">
         {/* Desktop version of cards with SCROLL ANIMATIONS */}
         <section id=".projects" className="relative md:h-[3000px]">
           {/* CARD 1 */}
@@ -283,11 +286,11 @@ const SelectedProjects = () => {
             >
               <motion.img
                 variants={staggerItem}
-                src={head2}
+                src={linkShare}
                 alt="project preview"
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.4 }}
-                className="w-[495px] mx-auto"
+                className="w-[495px] mx-auto h-[292px] rounded-[24px]"
               />
 
               <div className="mx-auto">
@@ -327,17 +330,29 @@ const SelectedProjects = () => {
                   />
                 </motion.div>
               </div>
-
               <motion.div variants={staggerItem} className="flex gap-4 mt-14">
-                <button className="bg-white text-black rounded-[16px] w-[126px] h-[44px] font-light text-[16px]">
+                {/* Live Preview */}
+                <a
+                  href="https://your-live-preview-link.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-white text-black rounded-[16px] w-[126px] h-[44px] 
+               font-light text-[16px] flex items-center justify-center"
+                >
                   Live Preview
-                </button>
-                <div className="flex items-center gap-2 rounded-[16px] w-[140px] bg-black text-white border px-4 border-white">
-                  <button className="text-center font-light text-white">
-                    View Code
-                  </button>
+                </a>
+
+                {/* View Code */}
+                <a
+                  href="https://github.com/your-repo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-[16px] w-[140px] bg-black 
+               text-white border px-4 border-white"
+                >
+                  <span className="font-light ">View Code</span>
                   <img src={git} alt="git" className="w-[20px] h-[19.67px]" />
-                </div>
+                </a>
               </motion.div>
             </motion.div>
           </motion.div>
@@ -354,30 +369,29 @@ const SelectedProjects = () => {
               rotateX: -5,
               transition: { duration: 0.3 },
             }}
-            className="md:block hidden relative bottom-[690px] right-[385px]"
+            className="md:block hidden relative bottom-[690px] right-[375px]"
             style={{ transformStyle: "preserve-3d", perspective: 1000 }}
           >
             <div className="text-white w-[559px] h-[708px] p-[32px] rounded-[32px] bg-[#0E0E0E]">
               <motion.img
                 variants={itemVariants}
-                src={head2}
+                src={tidoy}
                 alt=""
-                className="w-[495px] mx-auto"
+                className="w-[495px] h-[292px] mx-auto rounded-[24px]"
               />
               <div className="mx-auto">
                 <motion.h5
                   variants={itemVariants}
                   className="text-[32px] font-normal mt-3"
                 >
-                  A Developer Link Management Platform
+                  Tidoy - An Airbnb Property Management Solution
                 </motion.h5>
                 <motion.p
                   variants={itemVariants}
                   className="text-[16px] font-extralight text-gray-500 mt-2"
                 >
-                  DevLinks is a web app for managing and sharing links easily.
-                  It offers link CRUD, drag-and-drop, real-time previews, and
-                  profile setup with pictures.
+                  A full-stack web application helping Airbnb hosts manage
+                  properties, bookings, and cleaning schedules efficiently
                 </motion.p>
                 <motion.div
                   variants={itemVariants}
@@ -389,16 +403,29 @@ const SelectedProjects = () => {
                   <img src={tail} alt="" />
                 </motion.div>
               </div>
-              <motion.div variants={itemVariants} className="flex gap-4 mt-14">
-                <button className="bg-white text-black rounded-[16px] w-[126px] h-[44px] font-light text-[16px]">
+              <motion.div variants={staggerItem} className="flex gap-4 mt-14">
+                {/* Live Preview */}
+                <a
+                  href="https://your-live-preview-link.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-white text-black rounded-[16px] w-[126px] h-[44px] 
+               font-light text-[16px] flex items-center justify-center"
+                >
                   Live Preview
-                </button>
-                <div className="flex gap-2 rounded-[16px] w-[140px] bg-black text-white border px-4 border-white">
-                  <button className="text-center font-light text-white">
-                    View Code
-                  </button>
-                  <img src={git} alt="" className="w-[20px] h-[19.67px] mt-3" />
-                </div>
+                </a>
+
+                {/* View Code */}
+                <a
+                  href="https://github.com/your-repo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-[16px] w-[140px] bg-black 
+               text-white border px-4 border-white"
+                >
+                  <span className="font-light">View Code</span>
+                  <img src={git} alt="git" className="w-[20px] h-[19.67px]" />
+                </a>
               </motion.div>
             </div>
           </motion.div>
@@ -412,15 +439,19 @@ const SelectedProjects = () => {
             className="md:block hidden relative bottom-[780px] left-[250px]"
           >
             <div className="text-white w-[559px] h-[708px] p-[32px] rounded-[32px] bg-[#0E0E0E]">
-              <img src={head2} alt="" className="w-[495px] mx-auto" />
+              <img
+                src={head2}
+                alt=""
+                className="w-[495px] mx-auto rounded-[24px] h-[292px]"
+              />
               <div className="mx-auto">
                 <h5 className="text-[32px] font-normal mt-3">
-                  A Developer Link Management Platform
+                  A responsive Admin Dashboard Interface
                 </h5>
                 <p className="text-[16px] font-extralight text-gray-500 mt-2">
-                  DevLinks is a web app for managing and sharing links easily.
-                  It offers link CRUD, drag-and-drop, real-time previews, and
-                  profile setup with pictures.
+                  A frontend admin dashboard displaying total users, booked
+                  properties, and a complete property catalog. Also enables
+                  administrators to add new properties.
                 </p>
                 <div className="flex gap-[18px] mt-8 w-[32px] h-[32px]">
                   <img src={react} alt="" />
@@ -449,18 +480,22 @@ const SelectedProjects = () => {
             initial="hidden"
             animate={card4InView ? "visible" : "hidden"}
             variants={fadeSlideUp}
-            className="md:block hidden relative bottom-[1100px] right-[400px]"
+            className="md:block hidden relative bottom-[1100px] right-[375px]"
           >
             <div className="text-white w-[559px] h-[708px] p-[32px] rounded-[32px] bg-[#0E0E0E]">
-              <img src={head2} alt="" className="w-[495px] mx-auto" />
+              <img
+                src={task}
+                alt=""
+                className="w-[495px] h-[292px] mx-auto rounded-[24px]"
+              />
               <div className="mx-auto">
                 <h5 className="text-[32px] font-normal mt-3">
-                  A Developer Link Management Platform
+                  An Interactive Personal Task Manager App
                 </h5>
                 <p className="text-[16px] font-extralight text-gray-500 mt-2">
-                  DevLinks is a web app for managing and sharing links easily.
-                  It offers link CRUD, drag-and-drop, real-time previews, and
-                  profile setup with pictures.
+                  The Personal Task Manager app is a full-stack project
+                  management tool for creating, updating, and managing tasks and
+                  It includes task tracking
                 </p>
                 <div className="flex gap-[18px] mt-8 w-[32px] h-[32px]">
                   <img src={react} alt="" />
@@ -530,7 +565,7 @@ const SelectedProjects = () => {
             initial="hidden"
             animate={card6InView ? "visible" : "hidden"}
             variants={fadeSlideUp}
-            className="md:block hidden relative bottom-[1300px] right-[400px]"
+            className="md:block hidden relative bottom-[1300px] right-[375px]"
           >
             <div className="text-white w-[559px] h-[708px] p-[32px] rounded-[32px] bg-[#0E0E0E]">
               <img src={head2} alt="" className="w-[495px] mx-auto" />
@@ -586,7 +621,7 @@ const SelectedProjects = () => {
             >
               <KineticText text="I write code, break things, fix them, and somehow make it all work. I build web apps with Next.js, React, and Node.js, making sure they don't just run but run well. Sometimes, I add animations — because why not?" />
 
-              <div className="mt-4">
+              <div className="mt-10">
                 <KineticText text="I've built games, dashboards, and real-time apps, always finding new ways to make things faster, smoother, and less boring. If I'm not coding, I'm probably deep into a console game, trying to beat a final boss or just enjoying the pixels." />
               </div>
             </motion.div>
@@ -668,14 +703,14 @@ const SelectedProjects = () => {
                   {techStack.map((tech, index) => (
                     <div
                       key={`a-${index}`}
-                      className="flex items-center gap-2 text-white hover:scale-105 transition-transform duration-300"
+                      className="flex items-center gap-2 text-white hover:scale-105 transition-transform duration-300 font-light"
                     >
                       <img
                         src={tech.src}
                         alt={tech.name}
                         className="w-[35px] h-[35px] object-contain flex-shrink-0"
                       />
-                      <span className="text-[14px] font-light whitespace-nowrap overflow-hidden text-ellipsis">
+                      <span className="text-[14px] font-thin whitespace-nowrap overflow-hidden text-ellipsis">
                         {tech.name}
                       </span>
                     </div>
@@ -782,7 +817,7 @@ const SelectedProjects = () => {
           <motion.div
             id=".contact"
             variants={staggerItem}
-            className="w-full ml-4"
+            className="w-full ml-4 mt-2"
           >
             <h5 className="text-[64px] font-light text-[#FFFFFF] text-left">
               Say hello
@@ -797,22 +832,39 @@ const SelectedProjects = () => {
             id="about"
             className="absolute top-6 right-0 flex gap-8 items-center"
           >
-            <img src={arr} alt="" className="w-[117px] h-[117px] zoom-shake" />
-            <div className="absolute top-56 gap-9 flex">
-              <a href="https://wa.me/2349121801655">
-                <img src={wa} alt="WhatsApp" className="w-[24px] h-[20px]" />
+            <img
+              src={arr}
+              alt=""
+              className="w-[117px] h-[117px] transition-transform duration-300 hover:scale-110"
+            />
+
+            <div className="absolute top-82 right-5 gap-9 flex w-[150px]">
+              <a
+                href="https://wa.me/2349121801655"
+                className="transition-transform duration-300 hover:scale-125"
+              >
+                <img src={wa} alt="WhatsApp" className="w-[60px] " />
               </a>
-              <a href="http://linkedin.com/in/idowu-daniel-144a17363">
-                <img src={link} alt="GitHub" className="w-[24px] h-[20px]" />
+
+              <a
+                href="http://linkedin.com/in/idowu-daniel-144a17363"
+                className="transition-transform duration-300 hover:scale-125"
+              >
+                <img src={link} alt="LinkedIn" className="w-[60px]" />
               </a>
-              <a href="https://github.com/idowu113910">
-                <img src={git} alt="" className="w-[24px] h-[20px]" />
+
+              <a
+                href="https://github.com/idowu113910"
+                className="transition-transform duration-300 hover:scale-125"
+              >
+                <img src={git} alt="GitHub" className="w-[60px]" />
               </a>
             </div>
           </motion.div>
+
           <motion.p
             variants={staggerItem}
-            className="font-light text-gray-600 hover:text-[#FFFFFF] text-[58px] ml-4 w-[702px] text-left mt-12"
+            className="font-light text-gray-600 hover:text-[#FFFFFF] text-[65px] ml-4 w-[702px] text-left mt-38 mb-25"
           >
             <a href="mailto:Idowu.daniel@outlook.com">
               Idowu.daniel@outlook.com
